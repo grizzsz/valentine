@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Valentine 💗</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      height: 100vh;
+      font-family: "Trebuchet MS", Arial, sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background: radial-gradient(circle at top, #ffd6e7, #ff9fc2, #ff6fa7);
+    }
+
+    /* Floating hearts */
+    .heart {
+      position: absolute;
+      font-size: 18px;
+      opacity: 0.7;
+      animation: floatUp linear infinite;
+      user-select: none;
+      pointer-events: none;
+    }
+
+    @keyframes floatUp {
+      from {
+        transform: translateY(100vh) scale(1);
+      }
+      to {
+        transform: translateY(-120px) scale(1.3);
+      }
+    }
+
+    @keyframes popIn {
+      from {
+        transform: scale(0.92);
+        opacity: 0;
+      }
+      to {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+
+    .card {
+      width: 92%;
+      max-width: 460px;
+      padding: 30px 25px;
+      border-radius: 26px;
+      text-align: center;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.25);
+      border: 2px solid rgba(255, 255, 255, 0.6);
+      position: relative;
+      z-index: 5;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 2rem;
+      color: #ff2f75;
+      letter-spacing: 0.5px;
+    }
+
+    .sub {
+      margin: 10px 0 18px;
+      font-size: 1rem;
+      color: #6b2a42;
+      line-height: 1.45;
+    }
+
+    .question {
+      font-size: 1.35rem;
+      margin: 18px 0 22px;
+      color: #b3124a;
+      font-weight: bold;
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+      position: relative;
+    }
+
+    button {
+      border: none;
+      padding: 12px 22px;
+      font-size: 1rem;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+      font-weight: 700;
+    }
+
+    #yesBtn {
+      background: linear-gradient(135deg, #ff2f75, #ff79b0);
+      color: white;
+      box-shadow: 0 10px 22px rgba(255, 47, 117, 0.35);
+    }
+
+    #yesBtn:hover {
+      transform: scale(1.07);
+      box-shadow: 0 14px 28px rgba(255, 47, 117, 0.45);
+    }
+
+    #noBtn {
+      background: rgba(255, 255, 255, 0.75);
+      color: #b3124a;
+      border: 2px solid rgba(179, 18, 74, 0.2);
+      box-shadow: 0 10px 18px rgba(0, 0, 0, 0.08);
+      position: relative;
+      transition: transform 0.18s ease;
+    }
+
+    #noBtn:hover {
+      transform: scale(1.03);
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .successBox {
+      margin-top: 22px;
+      padding: 18px 16px;
+      border-radius: 18px;
+      background: rgba(255, 214, 231, 0.55);
+      border: 2px solid rgba(255, 47, 117, 0.15);
+      color: #8b123d;
+      font-size: 1.05rem;
+      line-height: 1.5;
+      animation: popIn 0.35s ease;
+    }
+
+    .tiny {
+      margin-top: 10px;
+      font-size: 0.95rem;
+      color: #6b2a42;
+      opacity: 0.9;
+    }
+
+    .signature {
+      margin-top: 14px;
+      font-size: 0.95rem;
+      color: #ff2f75;
+      font-weight: 700;
+    }
+
+    .plan,
+    .outfit {
+      text-align: left;
+      padding: 14px;
+      border-radius: 16px;
+      margin-top: 15px;
+      font-size: 0.95rem;
+      color: #7a1f46;
+    }
+
+    .plan {
+      background: rgba(255, 214, 231, 0.7);
+    }
+
+    .outfit {
+      background: rgba(255, 255, 255, 0.75);
+      margin-top: 12px;
+    }
+
+    .plan h3,
+    .outfit h3 {
+      margin: 0 0 6px;
+      font-size: 1.1rem;
+      color: #ff2f75;
+    }
+
+    .plan ul,
+    .outfit ul {
+      margin: 0;
+      padding-left: 18px;
+    }
+
+    #nextBtn,
+    #confirmBtn {
+      margin-top: 10px;
+      background: linear-gradient(135deg, #ff2f75, #ff79b0);
+      color: white;
+      border: none;
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: transform 0.18s ease;
+    }
+
+    #nextBtn:hover,
+    #confirmBtn:hover {
+      transform: scale(1.05);
+    }
+
+    .confirm {
+      text-align: center;
+      background: linear-gradient(135deg, #ff9fc2, #ffd6e7);
+      padding: 30px;
+      border-radius: 26px;
+      font-size: 1.1rem;
+      color: #7a1f46;
+      animation: popIn 0.5s ease;
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      width: 92%;
+      max-width: 460px;
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.25);
+      z-index: 10;
+    }
+
+    .confirm.hidden {
+      display: none;
+    }
+
+    .confirm:not(.hidden) {
+      transform: translate(-50%, -50%);
+    }
+
+    .confirm h2 {
+      color: #ff2f75;
+      margin-bottom: 8px;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Start Screen -->
+  <div id="startScreen" style="
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at top, #ffd6e7, #ff9fc2, #ff6fa7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+  ">
+    <button id="startBtn" style="
+      background: linear-gradient(135deg, #ff2f75, #ff79b0);
+      color: white;
+      border: none;
+      padding: 20px 40px;
+      font-size: 1.3rem;
+      border-radius: 999px;
+      cursor: pointer;
+      font-weight: 700;
+      box-shadow: 0 10px 30px rgba(255, 47, 117, 0.4);
+      transition: transform 0.2s ease;
+      font-family: 'Trebuchet MS', Arial, sans-serif;
+    ">
+      Click 💗
+    </button>
+  </div>
+
+  <!-- Background Music -->
+  <audio id="bgMusic" loop>
+    <source src="bgMusic.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- Sound Effects -->
+  <audio id="clickSound">
+    <source src="clickSound.wav" type="audio/mpeg">
+  </audio>
+  <audio id="noSound">
+    <source src="noSound.wav" type="audio/mpeg">
+  </audio>
+  <audio id="glitterSound">
+    <source src="glitterSound.mp3" type="audio/mpeg">
+  </audio>
+
+  <div class="card">
+    <h1>Hello, my pretty baby 💗</h1>
+
+    <div class="sub">
+      Natanong na kita pero magtatanong ulit ako hehehe…<br>
+    </div>
+
+    <div class="question">
+      Will you be my Valentine? 🌷
+    </div>
+
+    <div class="buttons">
+      <button id="yesBtn">Yes 💞</button>
+      <button id="noBtn">No 🙈</button>
+    </div>
+
+    <div id="message" class="successBox hidden">
+      YEYYY 😭💘 <br><br>
+      I lovee youuuu so muchhh. 🥰<br>
+      <div class="tiny">
+        (Now you're officially(always) stuck with me.)
+      </div>
+      <div class="signature">
+        💗 See you on Valentine's 💗
+      </div>
+    </div>
+
+    <!-- Plan Section -->
+    <div class="plan hidden" id="planBox">
+      <h3>Our Valentine Plan 💕</h3>
+      <ul>
+        <li>Where: <b>Ayala North Vertis</b></li>
+        <li>When: <b>Sunduin kita 11 AM hehe</b></li>
+        <li>Japanese food? (flexible pa hehe)</li>
+        <li>Milk tea / dessert after</li>
+        <li>Walk and take cute pictures together</li>
+      </ul>
+      <button id="nextBtn">Next ➡️</button>
+    </div>
+
+    <!-- Outfit Section -->
+    <div class="outfit hidden" id="outfitBox">
+      <h3>Our Outfit Theme 👗</h3>
+      <ul>
+        <li>You: <b>Pink dress or top</b></li>
+        <li>Me: <b>Pink top also</b></li>
+        <li>So we match and look cute together 🥺</li>
+      </ul>
+      <button id="confirmBtn">Confirm Date 💘</button>
+    </div>
+
+  </div>
+
+  <!-- Final Confirm Screen (outside card) -->
+  <div class="confirm hidden" id="confirmBox">
+    <h2>Date Confirmed 💘</h2>
+    <p>Our Valentine date is official now 🥰</p>
+    <p>See you on February 14 💗</p>
+  </div>
+
+  <script>
+    // Audio elements
+    const bgMusic = document.getElementById("bgMusic");
+    const clickSound = document.getElementById("clickSound");
+    const noSound = document.getElementById("noSound");
+    const glitterSound = document.getElementById("glitterSound");
+
+    // Preload all audio
+    bgMusic.load();
+    clickSound.load();
+    noSound.load();
+    glitterSound.load();
+
+    // Start button handler
+    const startScreen = document.getElementById("startScreen");
+    const startBtn = document.getElementById("startBtn");
+
+    startBtn.addEventListener("click", () => {
+      // Start background music immediately
+      bgMusic.volume = 0.3;
+      bgMusic.play().catch(e => console.log("Audio play failed:", e));
+      
+      // Preload sound effects by playing them at 0 volume
+      clickSound.volume = 0;
+      clickSound.play().then(() => {
+        clickSound.pause();
+        clickSound.currentTime = 0;
+        clickSound.volume = 1;
+      });
+      
+      noSound.volume = 0;
+      noSound.play().then(() => {
+        noSound.pause();
+        noSound.currentTime = 0;
+        noSound.volume = 1;
+      });
+
+      glitterSound.volume = 0;
+      glitterSound.play().then(() => {
+        glitterSound.pause();
+        glitterSound.currentTime = 0;
+        glitterSound.volume = 1;
+      });
+      
+      // Hide start screen
+      startScreen.style.display = "none";
+    });
+
+    // Floating hearts generator
+    const heartEmojis = ["💗", "💖", "💘", "💕", "💞", "🌸", "✨"];
+
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.className = "heart";
+      heart.innerText = heartEmojis[Math.floor(Math.random() * heartEmojis.length)];
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.animationDuration = (Math.random() * 4 + 4) + "s";
+      heart.style.fontSize = (Math.random() * 14 + 14) + "px";
+      heart.style.opacity = (Math.random() * 0.4 + 0.4);
+      document.body.appendChild(heart);
+
+      setTimeout(() => heart.remove(), 9000);
+    }
+
+    setInterval(createHeart, 450);
+
+    // Element references
+    const noBtn = document.getElementById("noBtn");
+    const yesBtn = document.getElementById("yesBtn");
+    const message = document.getElementById("message");
+    const planBox = document.getElementById("planBox");
+    const outfitBox = document.getElementById("outfitBox");
+    const confirmBox = document.getElementById("confirmBox");
+    const nextBtn = document.getElementById("nextBtn");
+    const confirmBtn = document.getElementById("confirmBtn");
+
+    // No button runs away on hover
+    noBtn.addEventListener("mouseover", () => {
+      noSound.currentTime = 0;
+      noSound.play().catch(e => console.log("Sound play failed:", e));
+      
+      const x = Math.random() * 220 - 110;
+      const y = Math.random() * 220 - 110;
+      noBtn.style.transform = `translate(${x}px, ${y}px)`;
+    });
+
+    // Yes button click handler
+    yesBtn.addEventListener("click", () => {
+      clickSound.currentTime = 0;
+      clickSound.play().catch(e => console.log("Sound play failed:", e));
+      
+      message.classList.remove("hidden");
+      planBox.classList.remove("hidden");
+      yesBtn.innerText = "YES 💘";
+      noBtn.style.display = "none";
+    });
+
+    // Next button click handler
+    nextBtn.addEventListener("click", () => {
+      clickSound.currentTime = 0;
+      clickSound.play().catch(e => console.log("Sound play failed:", e));
+      
+      outfitBox.classList.remove("hidden");
+      nextBtn.style.display = "none";
+    });
+
+    // Confirm button click handler
+    confirmBtn.addEventListener("click", () => {
+      clickSound.currentTime = 0;
+      clickSound.play().catch(e => console.log("Sound play failed:", e));
+      
+      // Hide the main card
+      document.querySelector(".card").style.display = "none";
+      
+      // Show the confirm box
+      confirmBox.classList.remove("hidden");
+      
+      // Play glitter sound effect
+      glitterSound.currentTime = 0;
+      glitterSound.play().catch(e => console.log("Sound play failed:", e));
+      
+      // Create celebration hearts
+      for (let i = 0; i < 30; i++) {
+        createHeart();
+      }
+    });
+  </script>
+</body>
+</html>
